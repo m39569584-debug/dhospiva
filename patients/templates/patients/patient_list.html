@@ -1,0 +1,51 @@
+{% extends "patients/base.html" %}
+{% block title %}Patient Records | DHOSPIVA{% endblock %}
+{% block page_heading %}Patient Records{% endblock %}
+{% block content %}
+<div class="welcome-row">
+    <div><div class="eyebrow">PATIENT DIRECTORY</div><h1>Patient Management</h1><p class="muted">Manage and access hospital patient records.</p></div>
+    <a href="{% url 'patients:patient_create' %}" class="btn btn-primary">＋ Register Patient</a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card"><span class="stat-icon">♙</span><div class="stat-number">{{ page_obj.paginator.count }}</div><div class="stat-label">Matching Patients</div></div>
+    <div class="stat-card"><span class="stat-icon">▣</span><div class="stat-number">{{ page_obj.number }}</div><div class="stat-label">Current Page</div></div>
+    <div class="stat-card"><span class="stat-icon">⌕</span><div class="stat-number">{{ page_obj.paginator.num_pages }}</div><div class="stat-label">Total Pages</div></div>
+</div>
+
+<section class="panel">
+    <div class="panel-header"><div><h2>All Patients</h2><p class="muted">Search by name, MR number, CNIC or phone.</p></div></div>
+    <form method="get" class="search-bar">
+        <input type="search" name="q" value="{{ query }}" placeholder="Search patient records...">
+        <button class="btn btn-primary" type="submit">Search</button>
+        {% if query %}<a href="{% url 'patients:patient_list' %}" class="btn btn-light">Clear</a>{% endif %}
+    </form>
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th>MR NUMBER</th><th>PATIENT</th><th>PHONE</th><th>HOSPITAL</th><th>GENDER</th><th>STATUS</th><th>ACTION</th></tr></thead>
+        <tbody>
+        {% for patient in patients %}
+        <tr>
+            <td><span class="mr-badge">{{ patient.mr_number }}</span></td>
+            <td><strong>{{ patient.full_name }}</strong><small class="table-sub">{{ patient.email|default:"No email" }}</small></td>
+            <td>{{ patient.phone }}</td>
+            <td>{{ patient.hospital }}</td>
+            <td>{{ patient.get_gender_display }}</td>
+            <td>{% if patient.is_active %}<span class="pill pill-green">Active</span>{% else %}<span class="pill pill-gray">Inactive</span>{% endif %}</td>
+            <td><a class="action-link" href="{% url 'patients:patient_detail' patient.pk %}">View Profile →</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7"><div class="empty-state"><div class="empty-icon">♙</div><h3>No patient records found</h3><p>Register a new patient or change your search.</p><a href="{% url 'patients:patient_create' %}" class="btn btn-primary">Register Patient</a></div></td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% if page_obj.has_other_pages %}
+    <div class="pagination">
+        {% if page_obj.has_previous %}<a href="?q={{ query|urlencode }}&page={{ page_obj.previous_page_number }}">← Previous</a>{% endif %}
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}<a href="?q={{ query|urlencode }}&page={{ page_obj.next_page_number }}">Next →</a>{% endif %}
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

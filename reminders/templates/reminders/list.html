@@ -1,0 +1,16 @@
+{% extends "patients/base.html" %}
+{% block title %}Reminders | DHOSPIVA{% endblock %}
+{% block page_heading %}Appointment Reminders{% endblock %}
+{% block content %}
+<div class="button-group" style="margin-bottom:20px">
+<a class="btn {% if not is_today %}btn-primary{% else %}btn-light{% endif %}" href="?d=tomorrow">Tomorrow</a>
+<a class="btn {% if is_today %}btn-primary{% else %}btn-light{% endif %}" href="?d=today">Today</a></div>
+<section class="panel"><h2>{{ day|date:"l, d M Y" }}</h2>
+<p class="muted">WhatsApp ka button dabayein, message khul jayega. Phir sirf Send dabayein.</p>
+<div class="table-wrap"><table>
+<tr><th>TIME</th><th>TOKEN</th><th>PATIENT</th><th>DOCTOR</th><th>PHONE</th><th>REMINDER</th></tr>
+{% for a in items %}<tr><td>{{ a.time|time:"h:i A" }}</td><td>{{ a.token }}</td><td>{{ a.patient.full_name }}</td><td>{{ a.doctor.name }}</td><td>{{ a.patient.phone }}</td>
+<td>{% if a.link %}<a class="btn btn-primary" href="{{ a.link }}" target="_blank" rel="noopener">&#128172; WhatsApp</a>{% else %}<span class="muted">Number theek nahi</span>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="6">Is din ki koi appointment nahi.</td></tr>{% endfor %}
+</table></div></section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "patients/base.html" %}
+{% block title %}Reports | DHOSPIVA{% endblock %}
+{% block page_heading %}Reports &amp; Analytics{% endblock %}
+{% block content %}
+<div class="button-group" style="margin-bottom:20px">
+<a class="btn {% if days == 7 %}btn-primary{% else %}btn-light{% endif %}" href="?d=7">Last 7 days</a>
+<a class="btn {% if days == 30 %}btn-primary{% else %}btn-light{% endif %}" href="?d=30">Last 30 days</a>
+<a class="btn {% if days == 90 %}btn-primary{% else %}btn-light{% endif %}" href="?d=90">Last 90 days</a>
+<a class="btn btn-light" href="?d={{ days }}&export=appointments">&#8681; Download appointments (CSV)</a></div>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-label">NEW PATIENTS</div><div class="stat-number">{{ new_patients }}</div></div>
+<div class="stat-card"><div class="stat-label">ALL PATIENTS</div><div class="stat-number">{{ total_patients }}</div></div>
+<div class="stat-card"><div class="stat-label">APPOINTMENTS</div><div class="stat-number">{{ appt_total }}</div></div>
+</div>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-label">COMPLETED</div><div class="stat-number">{{ appt_done }}</div></div>
+<div class="stat-card"><div class="stat-label">CANCELLED</div><div class="stat-number">{{ appt_cancelled }}</div></div>
+</div>
+<div class="detail-grid">
+<section class="panel"><h2>Busiest doctors</h2>{% for b in doctors %}<div class="hbar"><span>{{ b.label }}</span><div><i style="width:{{ b.pct }}%"></i></div><b>{{ b.value }}</b></div>{% empty %}<p class="muted">Abhi data nahi.</p>{% endfor %}</section>
+<section class="panel"><h2>Most ordered lab tests</h2>{% for b in tests %}<div class="hbar"><span>{{ b.label }}</span><div><i style="width:{{ b.pct }}%"></i></div><b>{{ b.value }}</b></div>{% empty %}<p class="muted">Abhi data nahi.</p>{% endfor %}</section>
+<section class="panel"><h2>Medicines dispensed</h2>{% for b in medicines %}<div class="hbar"><span>{{ b.label }}</span><div><i style="width:{{ b.pct }}%"></i></div><b>{{ b.value }}</b></div>{% empty %}<p class="muted">Abhi data nahi.</p>{% endfor %}</section>
+<section class="panel"><h2>Patients by gender</h2>{% for b in gender %}<div class="hbar"><span>{{ b.label }}</span><div><i style="width:{{ b.pct }}%"></i></div><b>{{ b.value }}</b></div>{% empty %}<p class="muted">Abhi data nahi.</p>{% endfor %}</section>
+</div>
+{% endblock %}

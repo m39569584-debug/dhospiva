@@ -1,0 +1,16 @@
+{% extends "patients/base.html" %}
+{% block title %}Staff | DHOSPIVA{% endblock %}
+{% block page_heading %}Staff &amp; Roles{% endblock %}
+{% block content %}
+<section class="panel"><h2>Add Staff Member</h2>
+<form method="post">{% csrf_token %}<div class="form-grid">
+{% for f in form %}<div class="field-group"><label>{{ f.label }}</label>{{ f }}{% if f.help_text %}<small class="help-text">{{ f.help_text }}</small>{% endif %}{{ f.errors }}</div>{% endfor %}
+</div><div class="form-actions"><button class="btn btn-primary">Create Account</button></div></form></section>
+<section class="panel"><h2>Team</h2><div class="table-wrap"><table>
+<tr><th>NAME</th><th>USERNAME</th><th>HOSPITAL</th><th>ROLE</th><th>STATUS</th><th>ACTION</th></tr>
+{% for m in members %}<tr><td>{{ m.user.first_name|default:"-" }}</td><td>{{ m.user.username }}</td><td>{{ m.hospital.name }}</td><td>{{ m.get_role_display }}</td>
+<td>{% if m.is_active %}<span class="pill pill-green">Active</span>{% else %}<span class="pill pill-gray">Disabled</span>{% endif %}</td>
+<td><form method="post" action="{% url 'staff:toggle' m.pk %}" style="display:inline">{% csrf_token %}<button class="btn btn-light">{% if m.is_active %}Disable{% else %}Enable{% endif %}</button></form></td></tr>
+{% empty %}<tr><td colspan="6">Abhi koi staff nahi.</td></tr>{% endfor %}
+</table></div></section>
+{% endblock %}
