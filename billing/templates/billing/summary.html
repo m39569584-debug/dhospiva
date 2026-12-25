@@ -1,0 +1,20 @@
+{% extends "patients/base.html" %}
+{% block title %}Billing | DHOSPIVA{% endblock %}
+{% block page_heading %}Billing &amp; Income{% endblock %}
+{% block content %}
+<div class="button-group" style="margin-bottom:20px">
+<a class="btn {% if period == 'today' %}btn-primary{% else %}btn-light{% endif %}" href="?p=today">Today</a>
+<a class="btn {% if period == 'week' %}btn-primary{% else %}btn-light{% endif %}" href="?p=week">Last 7 days</a>
+<a class="btn {% if period == 'month' %}btn-primary{% else %}btn-light{% endif %}" href="?p=month">This month</a></div>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-label">TOTAL INCOME</div><div class="stat-number">Rs. {{ total }}</div></div>
+<div class="stat-card"><div class="stat-label">OPD FEES</div><div class="stat-number">Rs. {{ opd }}</div></div>
+<div class="stat-card"><div class="stat-label">PHARMACY SALES</div><div class="stat-number">Rs. {{ pharmacy }}</div></div>
+<div class="stat-card"><div class="stat-label">LAB TESTS (BILLED)</div><div class="stat-number">Rs. {{ lab }}</div></div>
+</div>
+<section class="panel"><h2>Recent transactions</h2><div class="table-wrap"><table>
+<tr><th>DATE</th><th>TYPE</th><th>DETAIL</th><th>AMOUNT</th></tr>
+{% for r in rows %}<tr><td>{{ r.when|date:"d M Y h:i A" }}</td><td>{{ r.kind }}</td><td>{{ r.who }}</td><td>Rs. {{ r.amount }}</td></tr>
+{% empty %}<tr><td colspan="4">Is muddat mein koi len den nahi.</td></tr>{% endfor %}
+</table></div></section>
+{% endblock %}

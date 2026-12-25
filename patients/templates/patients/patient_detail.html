@@ -1,0 +1,65 @@
+{% extends "patients/base.html" %}
+{% block title %}{{ patient.full_name }} | DHOSPIVA{% endblock %}
+{% block page_heading %}Patient Profile{% endblock %}
+{% block content %}
+<div class="welcome-row">
+    <div><div class="eyebrow">PATIENT DIRECTORY / PROFILE</div><h1>{{ patient.full_name }}</h1><p class="muted">Medical record: <span class="mr-badge">{{ patient.mr_number }}</span></p></div>
+    <div class="button-group"><a href="{% url 'patients:patient_list' %}" class="btn btn-light">← Patients</a><a href="{% url 'patients:patient_update' patient.pk %}" class="btn btn-primary">✎ Edit Patient</a></div>
+</div>
+
+<div class="profile-banner">
+    <div class="profile-avatar">{{ patient.first_name|first|upper }}</div>
+    <div class="profile-main"><h2>{{ patient.full_name }}</h2><p>{{ patient.mr_number }}</p><span class="pill pill-green">{% if patient.is_active %}Active Patient{% else %}Inactive{% endif %}</span></div>
+    <div class="profile-contact"><span>PHONE</span><strong>{{ patient.phone }}</strong><span>EMAIL</span><strong>{{ patient.email|default:"Not provided" }}</strong></div>
+</div>
+
+<div class="detail-grid">
+<section class="panel detail-panel">
+    <div class="panel-header"><h2>Personal Information</h2></div>
+    <div class="detail-list">
+        <div><span>Gender</span><strong>{{ patient.get_gender_display }}</strong></div>
+        <div><span>Date of Birth</span><strong>{{ patient.date_of_birth|default:"Not provided" }}</strong></div>
+        <div><span>Blood Group</span><strong>{{ patient.get_blood_group_display }}</strong></div>
+        <div><span>CNIC</span><strong>{{ patient.cnic|default:"Not provided" }}</strong></div>
+        <div><span>Alternate Phone</span><strong>{{ patient.alternate_phone|default:"Not provided" }}</strong></div>
+        <div><span>Hospital</span><strong>{{ patient.hospital }}</strong></div>
+        <div><span>Branch</span><strong>{{ patient.branch|default:"Not assigned" }}</strong></div>
+        <div><span>Registered</span><strong>{{ patient.created_at|date:"d M Y" }}</strong></div>
+    </div>
+</section>
+
+<section class="panel detail-panel">
+    <div class="panel-header"><h2>Medical Information</h2></div>
+    <div class="medical-block"><span>ALLERGIES</span><p>{{ patient.allergies|default:"No information recorded."|linebreaksbr }}</p></div>
+    <div class="medical-block"><span>CHRONIC CONDITIONS</span><p>{{ patient.chronic_conditions|default:"No information recorded."|linebreaksbr }}</p></div>
+    <div class="medical-block"><span>MEDICAL NOTES</span><p>{{ patient.medical_notes|default:"No information recorded."|linebreaksbr }}</p></div>
+</section>
+
+<section class="panel detail-panel">
+    <div class="panel-header"><h2>Address & Emergency Contacts</h2></div>
+    <div class="medical-block"><span>ADDRESS</span><p>{{ patient.address|default:"Not provided" }}{% if patient.city %}, {{ patient.city }}{% endif %}{% if patient.province %}, {{ patient.province }}{% endif %}</p></div>
+    <div class="detail-list">
+        <div><span>Next of Kin</span><strong>{{ patient.next_of_kin_name|default:"Not provided" }}</strong></div>
+        <div><span>Relation</span><strong>{{ patient.next_of_kin_relation|default:"Not provided" }}</strong></div>
+        <div><span>Next of Kin Phone</span><strong>{{ patient.next_of_kin_phone|default:"Not provided" }}</strong></div>
+        <div><span>Emergency Contact</span><strong>{{ patient.emergency_contact_name|default:"Not provided" }}</strong></div>
+        <div><span>Emergency Phone</span><strong>{{ patient.emergency_contact_phone|default:"Not provided" }}</strong></div>
+        <div><span>Emergency Relation</span><strong>{{ patient.emergency_contact_relation|default:"Not provided" }}</strong></div>
+    </div>
+</section>
+
+<section class="panel detail-panel">
+    <div class="panel-header"><h2>Patient Documents</h2></div>
+    <form method="post" enctype="multipart/form-data" action="{% url 'patients:patient_document_upload' patient.pk %}" class="document-form">
+        {% csrf_token %}
+        {{ document_form.as_p }}
+        <button type="submit" class="btn btn-primary">Upload Document</button>
+    </form>
+    <div class="document-list">
+        {% for document in documents %}
+        <div class="document-item"><span>▤ {{ document.title }}</span><a href="{{ document.file.url }}" target="_blank" rel="noopener">Open ↗</a></div>
+        {% empty %}<p class="muted">No documents uploaded yet.</p>{% endfor %}
+    </div>
+</section>
+</div>
+{% endblock %}

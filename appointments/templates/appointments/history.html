@@ -1,0 +1,13 @@
+{% extends "patients/base.html" %}
+{% block title %}Medical Records | DHOSPIVA{% endblock %}
+{% block page_heading %}Medical Records{% endblock %}
+{% block content %}
+<section class="panel"><h2>{{ patient.full_name }}</h2><div class="table-wrap"><table>
+<tr><th>DATE</th><th>DOCTOR</th><th>VITALS</th><th>DIAGNOSIS</th><th>PRESCRIPTION</th><th></th></tr>
+{% for c in records %}<tr><td>{{ c.appointment.date|date:"d M Y" }}</td><td>{{ c.appointment.doctor }}</td>
+<td>BP: {{ c.blood_pressure|default:"-" }}<br>Temp: {{ c.temperature|default:"-" }}<br>Weight: {{ c.weight|default:"-" }}</td>
+<td>{{ c.diagnosis|linebreaksbr }}</td><td>{{ c.prescription|default:"-"|linebreaksbr }}</td>
+<td><a class="btn btn-light" href="{% url 'appointments:slip' c.appointment.pk %}">Slip</a></td></tr>
+{% empty %}<tr><td colspan="6">Abhi koi record nahi.</td></tr>{% endfor %}
+</table></div></section>
+{% endblock %}

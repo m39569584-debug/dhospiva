@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DHOSPIVA</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;color:#0b1730;overflow-x:hidden;line-height:1.6}
+section{padding:70px 6%}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.2;margin-bottom:14px}
+.dark{background:#06122b;color:#fff}.light{background:#f3f7fc}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:50px;align-items:center}
+.btn{display:inline-block;background:#1fd6c1;color:#06122b;font-weight:700;padding:11px 20px;border-radius:6px;text-decoration:none;margin-top:20px}
+.screens{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;transform:perspective(1200px) rotateY(-20deg) rotateX(16deg) rotate(-5deg)}
+.screens i{height:110px;border-radius:10px;border:12px solid #0f2147;background:repeating-linear-gradient(90deg,#06459a 0 12px,transparent 12px 22px) #0f2147}
+.screens i:nth-child(even){border-color:#fff;background-color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:30px}
+.card{height:360px;border-radius:10px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(160deg,#6fa8cc,#06122b);transition:.3s}
+.card:hover{transform:translateY(-8px)}
+.card a{color:#1fd6c1;font-weight:700;text-decoration:none}
+.band{background:#06459a;white-space:nowrap;overflow:hidden;transform:rotate(-3deg);width:110%;margin-left:-5%}
+.band.two{background:#14294d;transform:rotate(2deg);margin-top:-35px}
+.track{display:inline-block;animation:slide 25s linear infinite}
+.two .track{animation-direction:reverse}
+.track span{display:inline-block;padding:16px 26px;font-weight:700;font-size:19px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.phone{max-width:300px;width:100%;margin:auto;background:#ece5dd;border:9px solid #111a2e;border-radius:38px;overflow:hidden;padding-bottom:16px}
+.phone header{background:#075e54;color:#fff;padding:15px;font-weight:700}
+.msg{background:#fff;margin:12px;padding:9px 12px;border-radius:0 10px 10px 10px;font-size:12px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;list-style:none}
+.checks li{background:#fff;border:1px solid #dfe8f3;border-radius:6px;padding:9px;font-size:13px}
+.checks li::before{content:"\2714";color:#0a9f8f;margin-right:8px}
+footer{background:#06122b;color:#b9c6df;padding:0 6% 30px}
+.pulse{display:block;width:100%;height:120px;border-bottom:2px dashed #1fd6c1}
+.pulse path{fill:none;stroke:#1fd6c1;stroke-width:3;stroke-dasharray:200 800;animation:beat 4s linear infinite}
+@keyframes beat{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:30px;padding-top:36px}
+footer h4{color:#fff}footer a{display:block;color:inherit;text-decoration:none}
+</style></head><body>
+<section class="dark split">
+<div><h2>Light or dark, every module feels the same</h2><p>Simple layouts, clear numbers and a dark mode that is easy on the eyes during night shifts.</p><a class="btn" href="#modules">Explore the modules</a></div>
+<div class="screens" id="screens"></div>
+</section>
+<section class="light" id="who"><h2>Built for every kind of healthcare</h2>
+<div class="cards">
+<div class="card"><h3>Clinics</h3><p>Single and multi-doctor practices.</p><a href="#contact">Learn more</a></div>
+<div class="card"><h3>Hospitals</h3><p>OPD, IPD, lab and pharmacy together.</p><a href="#contact">Learn more</a></div>
+<div class="card"><h3>Laboratories</h3><p>Collection centres and full labs.</p><a href="#contact">Learn more</a></div>
+<div class="card"><h3>Diagnostic centres</h3><p>Imaging and diagnostics.</p><a href="#contact">Learn more</a></div>
+<div class="card"><h3>Dental and specialty</h3><p>Dental, eye clinics and more.</p><a href="#contact">Learn more</a></div>
+</div></section>
+<section class="dark" id="modules">
+<div class="band"><div class="track"></div></div>
+<div class="band two"><div class="track"></div></div>
+</section>
+<section class="light split" id="whatsapp">
+<div class="phone"><header>City Care Hospital &#10004;</header>
+<div class="msg">Your appointment is confirmed for Thursday at 11:30 AM. Token 14.</div>
+<div class="msg">Reminder: your visit is tomorrow at 11:30 AM.</div>
+<div class="msg">Your appointment has moved to 12:15 PM.</div></div>
+<div><h2>Messages your patients actually read</h2><p>Bookings, changes and reminders reach patients on WhatsApp automatically.</p>
+<ul class="checks"><li>Booking confirmations</li><li>Day before reminders</li><li>Moves and cancellations</li><li>Doctor daily digest</li><li>Bulk announcements</li><li>Read receipts</li></ul>
+<a class="btn" href="#contact">Explore WhatsApp</a></div>
+</section>
+<footer id="contact">
+<svg class="pulse" viewBox="0 0 1000 120" preserveAspectRatio="none"><path pathLength="1000" d="M0 95H200l15-15 15 15h20l15-75 20 95 15-20H650l15-15 15 15h20l15-75 20 95 15-20H1000"/></svg>
+<div class="cols">
+<div><h3>DHOSPIVA</h3><p>Hospital and clinic management system.</p></div>
+<div><h4>Product</h4><a href="#modules">Appointments</a><a href="#modules">Billing</a><a href="#modules">Laboratory</a></div>
+<div><h4>Company</h4><a href="#who">Clinics</a><a href="#who">Hospitals</a></div>
+<div><h4>Get in touch</h4><a href="https://www.linkedin.com/in/naeema-shahid-">LinkedIn</a><a class="btn" href="#">Book a free demo</a></div>
+</div></footer>
+<script>
+document.getElementById('screens').innerHTML='<i></i>'.repeat(9);
+var names=['Vitals and triage','Dental charts','Laboratory','Radiology','Billing','Inventory','WhatsApp','Reports'];
+document.querySelectorAll('.track').forEach(function(t){t.innerHTML=names.map(function(n){return '<span>&#10010; '+n+'</span>'}).join('').repeat(4)});
+</script>
+<!-- DV-CARD -->
+<script>
+(function () {
+  const h = [...document.querySelectorAll("h1,h2,h3")]
+    .find(x => /One\s+system/i.test(x.textContent) && /feels\s+the\s+same/i.test(x.textContent));
+  if (!h) return;
+  const box = h.closest("section") || h.parentElement.parentElement;
+  const css = { margin: "28px 4%", width: "auto", "border-radius": "28px",
+    overflow: "hidden", "box-shadow": "0 24px 60px rgba(7,26,51,.45)" };
+  for (const k in css) box.style.setProperty(k, css[k], "important");
+  new IntersectionObserver((e, o) => {
+    if (!e[0].isIntersecting) return;
+    o.disconnect();
+    box.animate([{ opacity: 0, transform: "translateY(70px) scale(.94)" },
+                 { opacity: 1, transform: "none" }], { duration: 1100, easing: "ease-out" });
+  }, { threshold: 0.15 }).observe(box);
+})();
+</script>
+<!-- /DV-CARD -->
+<!--tick-start--><style>
+.track span,.band span{font-size:15px!important;padding:12px 22px!important}
+</style><!--tick-end-->
+</body></html>

@@ -1,0 +1,18 @@
+{% extends "patients/base.html" %}
+{% block title %}Laboratory | DHOSPIVA{% endblock %}
+{% block page_heading %}Laboratory{% endblock %}
+{% block content %}
+<div class="detail-grid">
+<section class="panel"><h2>1. Order a Test</h2><form method="post" class="document-form">{% csrf_token %}{{ order.as_p }}
+<button class="btn btn-primary" name="kind" value="order">Order Test</button></form></section>
+{% if can_add %}<section class="panel"><h2>2. Add a Test to the List</h2><form method="post" class="document-form">{% csrf_token %}{{ test.as_p }}
+<button class="btn btn-primary" name="kind" value="test">Save Test</button></form></section>{% endif %}
+</div>
+<section class="panel"><h2>Lab Orders</h2><div class="table-wrap"><table>
+<tr><th>DATE</th><th>PATIENT</th><th>TEST</th><th>STATUS</th><th>ACTION</th></tr>
+{% for o in orders %}<tr><td>{{ o.created_at|date:"d M Y" }}</td><td>{{ o.patient.full_name }}</td><td>{{ o.test.name }}</td><td>{{ o.get_status_display }}</td>
+<td>{% if o.status == "ORDERED" and o.can_enter %}<a class="btn btn-primary" href="{% url 'lab:result' o.pk %}">Enter Result</a>
+{% elif o.status == "DONE" and o.can_see %}<a class="btn btn-light" href="{% url 'lab:report' o.pk %}">Report</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5">Abhi koi lab order nahi.</td></tr>{% endfor %}
+</table></div></section>
+{% endblock %}

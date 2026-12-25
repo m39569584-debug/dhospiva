@@ -1,0 +1,9 @@
+{% extends "patients/base.html" %}
+{% block title %}Checkup | DHOSPIVA{% endblock %}
+{% block page_heading %}OPD Checkup{% endblock %}
+{% block content %}
+<section class="panel"><h2>Token {{ a.token }}: {{ a.patient.full_name }} ({{ a.doctor }})</h2>
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}<div class="form-grid">
+{% for f in form %}<div class="field-group"><label>{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}
+</div><div class="form-actions"><button class="btn btn-primary">Save Checkup</button></div></form></section>
+{% endblock %}

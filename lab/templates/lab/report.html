@@ -1,0 +1,10 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Lab Report</title>
+<style>body{font-family:Arial,sans-serif;max-width:700px;margin:30px auto;padding:0 20px}h1{color:#0e8f8a;margin-bottom:0}hr{border:1px solid #0e8f8a}@media print{.no-print{display:none}}</style></head><body>
+<h1>DHOSPIVA</h1><p>{{ o.patient.hospital.name }}</p><hr>
+<p><b>Patient:</b> {{ o.patient.full_name }} ({{ o.patient.mr_number }})<br><b>Test:</b> {{ o.test.name }}<br><b>Date:</b> {{ o.completed_at|date:"d M Y h:i A" }}</p>
+<h3>Result</h3><p>{{ o.result|linebreaksbr }}</p>
+<p><b>Normal range:</b> {{ o.test.normal_range|default:"-" }}</p>
+<p style="margin-top:60px">Lab signature: ____________</p>
+<p class="no-print"><button onclick="window.print()">Print</button> <a href="{% url 'lab:list' %}">Back</a></p>
+</body></html>

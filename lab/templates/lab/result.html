@@ -1,0 +1,9 @@
+{% extends "patients/base.html" %}
+{% block title %}Lab Result | DHOSPIVA{% endblock %}
+{% block page_heading %}Enter Lab Result{% endblock %}
+{% block content %}
+<section class="panel"><h2>{{ o.test.name }}: {{ o.patient.full_name }}</h2>
+<p class="muted">Normal range: {{ o.test.normal_range|default:"-" }}</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}
+<div class="form-actions"><a class="btn btn-light" href="{% url 'lab:list' %}">Back</a><button class="btn btn-primary">Save Result</button></div></form></section>
+{% endblock %}

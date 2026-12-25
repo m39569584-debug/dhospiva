@@ -1,0 +1,12 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Prescription</title>
+<style>body{font-family:Arial,sans-serif;max-width:700px;margin:30px auto;padding:0 20px}h1{color:#0f8f8a;margin-bottom:0}hr{border:1px solid #0f8f8a}@media print{.no-print{display:none}}</style></head><body>
+<h1>DHOSPIVA</h1><p>{{ a.patient.hospital.name }}</p><hr>
+<p><b>Patient:</b> {{ a.patient.full_name }}<br><b>Doctor:</b> {{ a.doctor }}<br><b>Date:</b> {{ a.date|date:"d M Y" }} | <b>Token:</b> {{ a.token }}</p>
+<p><b>BP:</b> {{ c.blood_pressure|default:"-" }} | <b>Temp (F):</b> {{ c.temperature|default:"-" }} | <b>Weight (kg):</b> {{ c.weight|default:"-" }}</p>
+<h3>Symptoms</h3><p>{{ c.symptoms|default:"-"|linebreaksbr }}</p>
+<h3>Diagnosis</h3><p>{{ c.diagnosis|linebreaksbr }}</p>
+<h3>Prescription</h3><p>{{ c.prescription|default:"-"|linebreaksbr }}</p>
+<p style="margin-top:60px">Doctor signature: ____________</p>
+<p class="no-print"><button onclick="window.print()">Print</button> <a href="{% url 'appointments:list' %}">Back</a></p>
+</body></html>

@@ -1,0 +1,53 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en" data-default="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}DHOSPIVA{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'patients/patients.css' %}?v=5">
+<link rel="stylesheet" href="{% static 'core/theme.css' %}?v=3"><script src="{% static 'core/theme.js' %}?v=3"></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+    <a class="brand" href="/dashboard/"><img src="{% static 'core/dhospiva-logo.png' %}" alt="DHOSPIVA"></a>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav-link {% if request.path == "/dashboard/" %}active{% endif %}" href="/dashboard/"><i>&#9638;</i><span>Dashboard</span></a>
+    <a class="nav-link {% if "/patients/" in request.path %}active{% endif %}" href="/patients/"><i>&#9817;</i><span>Patients</span></a>
+    <div class="nav-label">CLINICAL</div>
+    <a class="nav-link {% if "/appointments/" in request.path %}active{% endif %}" href="/appointments/"><i>&#9719;</i><span>Appointments</span></a>
+    <a class="nav-link {% if "/reminders/" in request.path %}active{% endif %}" href="/reminders/"><i>&#128172;</i><span>Reminders</span></a>
+    <a class="nav-link {% if "/doctors/" in request.path %}active{% endif %}" href="/doctors/"><i>&#9825;</i><span>Doctors</span></a>
+    <a class="nav-link {% if "/ipd/" in request.path %}active{% endif %}" href="/ipd/"><i>&#9635;</i><span>IPD &amp; Beds</span></a>
+    <div class="nav-label">OPERATIONS</div>
+    <a class="nav-link {% if "/lab/" in request.path %}active{% endif %}" href="/lab/"><i>&#9877;</i><span>Laboratory</span></a>
+    <a class="nav-link {% if "/pharmacy/" in request.path %}active{% endif %}" href="/pharmacy/"><i>&#9639;</i><span>Pharmacy</span></a>
+    <a class="nav-link {% if "/billing/" in request.path %}active{% endif %}" href="/billing/"><i>&#9636;</i><span>Billing</span></a>
+    <a class="nav-link {% if "/reports/" in request.path %}active{% endif %}" href="/reports/"><i>&#9637;</i><span>Reports</span></a>
+    <div class="nav-label">ADMIN</div>
+    <a class="nav-link {% if "/staff/" in request.path %}active{% endif %}" href="/staff/"><i>&#128101;</i><span>Staff &amp; Roles</span></a>
+    <div class="sidebar-bottom">
+        <div class="sidebar-user">
+            <div class="avatar">{{ request.user.username|first|upper }}</div>
+            <div><strong>{{ request.user.first_name|default:request.user.username }}</strong><small>Staff Account</small></div>
+        </div>
+        <form method="post" action="/logout/">{% csrf_token %}<button class="logout-btn">Log out</button></form>
+    </div>
+</aside>
+<main class="main-area">
+<header class="topbar">
+    <form class="topsearch" method="get" action="/patients/"><input type="search" name="q" placeholder="Search patient: name, MR number, phone..."></form>
+    <div class="top-right"><span class="status-dot"></span> System Online</div>
+</header>
+<section class="page-banner"><small>DHOSPIVA &middot; HOSPITAL MANAGEMENT SYSTEM</small><h1>{% block page_heading %}Patient Management{% endblock %}</h1></section>
+<div class="content">
+    {% if messages %}{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}{% endif %}
+    {% block content %}{% endblock %}
+</div>
+<footer>DHOSPIVA <span>&bull;</span> Hospital Management System</footer>
+</main>
+</div>
+</body>
+</html>

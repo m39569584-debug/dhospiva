@@ -1,0 +1,135 @@
+{% load static %}
+<div class="l4"><style>
+.l4{line-height:1.6;overflow:hidden;text-align:left}
+.l4 *{box-sizing:border-box}
+.l4 section{padding:70px 6%;margin:0}
+.l4 .dk{background:#06122b;color:#fff}.l4 .lt{background:#f3f7fc;color:#0b1730}
+.l4 h2,.l4 h3,.l4 h4{color:inherit;margin:0 0 10px}.l4 h2{font-size:clamp(28px,4vw,44px);line-height:1.2}
+.l4 p{color:inherit;margin:0 0 10px}
+.l4 .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:45px;align-items:center}
+.l4 .shot{width:100%;border-radius:14px}
+.l4 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:26px}
+.l4 .c{position:relative;height:390px;border-radius:10px;overflow:hidden;color:#fff;background:linear-gradient(160deg,#6fa8cc,#06122b);transition:.3s}
+.l4 .c:hover{transform:translateY(-8px)}
+.l4 .c img{width:100%;height:100%;object-fit:cover}
+.l4 .c div{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 18px;background:linear-gradient(transparent,#06122b 55%)}
+.l4 a{color:#1fd6c1;font-weight:700;text-decoration:none}
+.l4 .band{background:#06459a;white-space:nowrap;overflow:hidden;width:110%;margin-left:-5%;transform:rotate(-3deg)}
+.l4 .two{background:#14294d;transform:rotate(2deg);margin-top:-35px}
+.l4 .track{display:inline-block;animation:l4s 30s linear infinite}
+.l4 .two .track{animation-direction:reverse}
+.l4 .track span{display:inline-block;padding:16px 26px;font-weight:700;font-size:19px;text-transform:uppercase}
+@keyframes l4s{to{transform:translateX(-50%)}}
+.l4 .vis{display:flex;justify-content:center;align-items:center}
+.l4 .hand{width:45%;height:420px;object-fit:cover;border-radius:14px;margin-right:-40px}
+.l4 .phone{position:relative;width:290px;background:#ece5dd;border:9px solid #111a2e;border-radius:38px;overflow:hidden;padding-bottom:40px}
+.l4 .top{background:#075e54;color:#fff;padding:16px;font-weight:700}
+.l4 .msg{background:#fff;color:#0b1730;margin:12px;padding:10px 12px;border-radius:0 10px 10px 10px;font-size:13px}
+.l4 ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;padding:0;margin:18px 0}
+.l4 li{background:#fff;border:1px solid #dfe8f3;border-radius:6px;padding:10px;font-size:13px}
+.l4 footer{background:#06122b;color:#b9c6df;padding:0 6% 30px;margin:0}
+.l4 .pulse{display:block;width:100%;height:110px;border-bottom:2px dashed #1fd6c1}
+.l4 .pulse path{fill:none;stroke:#1fd6c1;stroke-width:3;stroke-dasharray:200 800;animation:l4b 4s linear infinite}
+@keyframes l4b{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+.l4 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:30px;padding-top:34px}
+@media(max-width:600px){.l4 .hand{display:none}.l4 ul{grid-template-columns:1fr}}
+</style><section class="dhs">
+<style>
+section.dhs{position:relative!important;display:block!important;margin:0!important;padding:0!important;max-width:none!important;width:100%!important;height:660px;overflow:hidden;text-align:left;color:#fff;background:#06132b!important}
+section.dhs::before,section.dhs::after{display:none!important}
+.dhs-v{position:absolute;top:0;bottom:0;right:0;width:68%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.dhs-w{position:absolute;left:55%;top:50%;display:flex;gap:18px;width:1254px;height:1300px;overflow:hidden;transform:translate(-50%,-50%) perspective(2200px) rotateX(36deg) rotateZ(-25deg)}
+.dhs-col{width:300px;flex:none;height:max-content;animation:dhs-go 28s linear infinite}
+.dhs-col:nth-child(even){animation-direction:reverse;animation-duration:36s}
+@keyframes dhs-go{to{transform:translateY(-50%)}}
+.dhs-c{height:200px;margin-bottom:18px;box-sizing:border-box;padding:14px;border-radius:12px;background:#f6f8fc;color:#0d1b36;border-left:34px solid #fff;box-shadow:0 24px 40px #0009;font:12px/1.4 sans-serif;overflow:hidden}
+.dhs-c.d{background:#101d38;color:#eaf1ff;border-left-color:#0b1730}
+.dhs-c b{display:block;font-size:17px;margin-bottom:8px}
+.dhs-c div{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #8a9ab844}
+.dhs-c i{font-style:normal;font-weight:700;padding:2px 9px;border-radius:20px;background:#d8f6e8;color:#0a7a52}
+.dhs-c i.o{background:#ffedd2;color:#a45b00}
+.dhs-t{position:relative;z-index:2;max-width:600px;padding:110px 0 0 7%}
+.dhs-t small{display:block;color:#63dccc!important;font-weight:700;letter-spacing:4px;margin-bottom:22px}
+.dhs-t h2{color:#fff!important;font-size:clamp(32px,3.6vw,54px)!important;line-height:1.15;margin:0 0 24px!important;text-align:left!important}
+.dhs-t h2 span{color:#6fe6c3!important}
+.dhs-t p{color:#c4d0e6!important;font-size:19px;line-height:1.7;margin:0 0 34px!important;text-align:left!important}
+.dhs-t a{display:inline-block;background:#25d9c8!important;color:#06132b!important;font-weight:800;padding:17px 30px;text-decoration:none}
+@media(max-width:900px){.dhs-v{opacity:.2;width:100%}}
+</style>
+<div class="dhs-v" aria-hidden="true"><div class="dhs-w"></div></div>
+<div class="dhs-t"><small>EVERY SCREEN, ONE DESIGN</small><h2>Light or dark, every module <span>feels the same</span></h2><p>Learn one screen and you know them all. Consistent layouts, clear numbers and a dark mode that is easy on the eyes during night shifts.</p><a href="#modules">EXPLORE THE MODULES &#8594;</a></div>
+<script>
+(function(){
+var w=document.currentScript.parentNode.querySelector('.dhs-w');
+var s=[
+['Invoices','Ayesha Khan|Paid','Bilal Ahmed|Pending','Sana Tariq|Paid','Usman Ali|Paid'],
+['Appointments','09:30 Dr. Sara|Booked','10:00 Dr. Ahmed|Booked','11:30 Dr. Sara|Confirmed','12:15 Dr. Ali|Moved'],
+['Laboratory','CBC|Ready','Lipid profile|Verified','LFT|Pending','Blood sugar|Ready'],
+['Pharmacy','Panadol 500 mg|In stock','Augmentin 625|Low','Brufen 400 mg|In stock','ORS sachet|In stock'],
+['OPD queue','Token 14 Ayesha|Now','Token 15 Bilal|Next','Token 16 Sana|Waiting','Token 17 Usman|Waiting'],
+['Reports','Revenue|Rs. 18.6 lac','Patients|3,420','Occupancy|96%','Lab tests|64'],
+['Radiology','X-ray|28','Ultrasound|17','CT scan|6','MRI|3']];
+for(var c=0;c<4;c++){
+ var h='';
+ for(var n=0;n<7;n++){
+  var t=s[(c*3+n)%7];
+  h+='<div class="dhs-c'+((c+n)%2?' d':'')+'"><b>'+t[0]+'</b>';
+  for(var k=1;k<t.length;k++){var p=t[k].split('|');h+='<div><span>'+p[0]+'</span><i class="'+(/Pending|Low|Waiting/.test(p[1])?'o':'')+'">'+p[1]+'</i></div>'}
+  h+='</div>';
+ }
+ var col=document.createElement('div');col.className='dhs-col';col.innerHTML=h+h;w.appendChild(col);
+}
+})();
+</script>
+</section>
+<section class="lt"><h2>Built for every kind of healthcare</h2><div class="cards"><div class="c"><img class="" src="{% static 'core/l4-clinic.jpg' %}" alt="" onerror="this.remove()"><div><h3>Clinics</h3><p>Single and multi-doctor practices.</p><a href="#pricing">Learn more</a></div></div><div class="c"><img class="" src="{% static 'core/l4-hospital.jpg' %}" alt="" onerror="this.remove()"><div><h3>Hospitals</h3><p>OPD, IPD, lab and pharmacy together.</p><a href="#pricing">Learn more</a></div></div><div class="c"><img class="" src="{% static 'core/l4-lab.jpg' %}" alt="" onerror="this.remove()"><div><h3>Laboratories</h3><p>Collection centres and full labs.</p><a href="#pricing">Learn more</a></div></div><div class="c"><img class="" src="{% static 'core/l4-diag.jpg' %}" alt="" onerror="this.remove()"><div><h3>Diagnostic centres</h3><p>Imaging and diagnostics.</p><a href="#pricing">Learn more</a></div></div><div class="c"><img class="" src="{% static 'core/l4-dental.jpg' %}" alt="" onerror="this.remove()"><div><h3>Dental and specialty</h3><p>Dental, eye clinics and more.</p><a href="#pricing">Learn more</a></div></div></div></section><section class="dk"><div class="band "><div class="track"><span>&#10010; Vitals and triage</span><span>&#10010; Appointments</span><span>&#10010; Laboratory</span><span>&#10010; Billing</span><span>&#10010; Vitals and triage</span><span>&#10010; Appointments</span><span>&#10010; Laboratory</span><span>&#10010; Billing</span><span>&#10010; Vitals and triage</span><span>&#10010; Appointments</span><span>&#10010; Laboratory</span><span>&#10010; Billing</span><span>&#10010; Vitals and triage</span><span>&#10010; Appointments</span><span>&#10010; Laboratory</span><span>&#10010; Billing</span></div></div><div class="band two"><div class="track"><span>&#10010; Pharmacy</span><span>&#10010; Reports</span><span>&#10010; WhatsApp reminders</span><span>&#10010; IPD</span><span>&#10010; Pharmacy</span><span>&#10010; Reports</span><span>&#10010; WhatsApp reminders</span><span>&#10010; IPD</span><span>&#10010; Pharmacy</span><span>&#10010; Reports</span><span>&#10010; WhatsApp reminders</span><span>&#10010; IPD</span><span>&#10010; Pharmacy</span><span>&#10010; Reports</span><span>&#10010; WhatsApp reminders</span><span>&#10010; IPD</span></div></div></section><section class="wz">
+<style>
+body .l4 section.wz{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:48px;padding:40px 5%;background:linear-gradient(120deg,#fff 55%,#effbf6);color:#0b1730}
+.wz-art{position:relative;width:390px;max-width:100%;height:440px}
+.wz-photo{position:absolute;left:0;top:30px;width:220px;height:370px;object-fit:cover;border-radius:6px}
+.wz-ph{position:absolute;right:20px;top:0;width:230px;height:436px;background:#efeae2;border:7px solid #0b1224;border-radius:32px;overflow:hidden}
+.wz-top{display:flex;gap:8px;align-items:center;background:#075e54;color:#fff;padding:18px 10px 10px;font-size:12px;font-weight:700;line-height:1.3}
+.wz-top i{width:28px;height:28px;border-radius:50%;background:#fff;color:#075e54;display:grid;place-items:center;font-style:normal;font-size:18px}
+.wz-top small{display:block;font-size:9px;font-weight:400;opacity:.8}
+.wz-m{background:#fff;margin:9px 10px 0;padding:7px 9px;border-radius:0 9px 9px 9px;font-size:10.5px;line-height:1.45;box-shadow:0 1px 3px #0001}
+.wz-m small{display:block;text-align:right;color:#7b8798;font-size:8.5px}
+.wz-note{position:absolute;right:0;bottom:34px;background:#fff;border-left:4px solid #25d366;padding:10px 16px;box-shadow:0 12px 30px #0b173026;font-size:14px;font-weight:700}
+.wz-note small{display:block;font-size:10px;color:#5b6780}
+.wz-t{max-width:470px}
+.wz-eye{color:#06459a;font-size:11px;font-weight:700;letter-spacing:3px}
+body .l4 .wz h2{font-size:32px!important;line-height:1.2;margin:8px 0 10px}
+.wz h2 span{background:linear-gradient(transparent 72%,#99eadd 72%)}
+body .l4 .wz p{font-size:13.5px!important;color:#55627a}
+body .l4 .wz ul{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0;margin:16px 0}
+body .l4 .wz li{display:flex;gap:9px;align-items:center;border-radius:3px;font-size:12.5px;font-weight:700;padding:9px 10px}
+.wz li::before{content:"\2713";flex:none;width:24px;height:24px;display:grid;place-items:center;background:#e7f8ef;color:#16a34a}
+body .l4 .wz a{display:inline-block;font-size:11.5px;letter-spacing:1px;margin-right:18px;color:#06459a}
+body .l4 .wz a.wz-btn{background:#06459a;color:#fff;padding:12px 20px;clip-path:polygon(0 0,100% 0,100% 70%,94% 100%,0 100%)}
+@media(max-width:520px){.wz-photo{display:none}.wz-ph{right:auto;left:0;right:0;margin:auto}body .l4 .wz ul{grid-template-columns:1fr}}
+</style>
+
+<div class="wz-art">
+  <img class="wz-photo" src="/static/core/cards/whatsapp.jpg" alt="" onerror="this.remove()">
+  <div class="wz-ph">
+    <div class="wz-top"><i>+</i><div>City Care Hospital<small>Sample chat</small></div></div>
+    <div class="wz-m">Assalam o Alaikum Ayesha. Your appointment with Dr. Sara is on Thursday at 11:30 AM. Token 14.<small>10:02</small></div>
+    <div class="wz-m">Reminder: your visit is tomorrow at 11:30 AM. Reply here if you need another time.<small>17:00</small></div>
+    <div class="wz-m">Your appointment has moved to 12:15 PM. Sorry for the change.<small>09:15</small></div>
+  </div>
+  <div class="wz-note">One click<small>READY MESSAGE OPENS</small></div>
+</div>
+
+<div class="wz-t">
+  <span class="wz-eye">WHATSAPP REMINDERS</span>
+  <h2>Messages your patients <span>actually read</span></h2>
+  <p>No typing the same message again. Open a ready WhatsApp message for any appointment and send it in a moment.</p>
+  <ul>
+    <li>Booking confirmations</li><li>Day before reminders</li>
+    <li>Time change notices</li><li>Cancellation notices</li>
+    <li>Token numbers</li><li>Doctor and time details</li>
+  </ul>
+  <a class="wz-btn" href="#product">EXPLORE WHATSAPP &rarr;</a><a href="#how">HOW IT WORKS &rarr;</a>
+</div>
+</section></div><!--tick-start--><style>
+.track span,.band span{font-size:15px!important;padding:12px 22px!important}
+</style><!--tick-end-->

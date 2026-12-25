@@ -1,0 +1,16 @@
+{% extends "patients/base.html" %}
+{% block title %}Doctors | DHOSPIVA{% endblock %}
+{% block page_heading %}Doctors &amp; Departments{% endblock %}
+{% block content %}
+<div class="detail-grid">
+<section class="panel"><h2>1. Add Department</h2><form method="post" class="document-form">{% csrf_token %}{{ dep.as_p }}
+<button class="btn btn-primary" name="kind" value="department">Save Department</button></form></section>
+<section class="panel"><h2>2. Add Doctor</h2><form method="post" class="document-form">{% csrf_token %}{{ doc.as_p }}
+<button class="btn btn-primary" name="kind" value="doctor">Save Doctor</button></form></section>
+</div>
+<section class="panel"><h2>All Doctors</h2><div class="table-wrap"><table>
+<tr><th>NAME</th><th>DEPARTMENT</th><th>PHONE</th><th>FEE</th></tr>
+{% for d in doctors %}<tr><td>{{ d.name }}</td><td>{{ d.department.name }}</td><td>{{ d.phone }}</td><td>Rs. {{ d.fee }}</td></tr>
+{% empty %}<tr><td colspan="4">Abhi koi doctor nahi.</td></tr>{% endfor %}
+</table></div></section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "patients/base.html" %}
+{% block title %}Appointments | DHOSPIVA{% endblock %}
+{% block page_heading %}Appointments{% endblock %}
+{% block content %}
+<section class="panel"><h2>New Appointment</h2>
+<form method="post">{% csrf_token %}<div class="form-grid">
+{% for f in form %}<div class="field-group"><label>{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}
+</div><div class="form-actions"><button class="btn btn-primary">Book Appointment</button></div></form></section>
+<section class="panel"><h2>Today and upcoming</h2><div class="table-wrap"><table>
+<tr><th>TOKEN</th><th>PATIENT</th><th>DOCTOR</th><th>DATE</th><th>TIME</th><th>STATUS</th><th>ACTION</th></tr>
+{% for a in items %}<tr><td>{{ a.token }}</td><td>{% if a.clinical %}<a href="{% url 'appointments:history' a.patient.pk %}">{{ a.patient.full_name }}</a>{% else %}{{ a.patient.full_name }}{% endif %}</td><td>{{ a.doctor }}</td><td>{{ a.date|date:"d M Y" }}</td><td>{{ a.time|time:"h:i A" }}</td><td>{{ a.get_status_display }}</td>
+<td>{% if a.clinical and a.status != "CANCELLED" %}<a class="btn btn-light" href="{% url 'appointments:checkup' a.pk %}">Checkup</a>{% endif %}
+{% if a.clinical and a.consultation %}<a class="btn btn-light" href="{% url 'appointments:slip' a.pk %}">Slip</a>{% endif %}
+<a class="btn btn-light" href="{% url 'appointments:receipt' a.pk %}">Fee</a>
+{% if a.status == "WAITING" %}<form method="post" action="{% url 'appointments:status' a.pk 'DONE' %}" style="display:inline">{% csrf_token %}<button class="btn btn-primary">Done</button></form>
+<form method="post" action="{% url 'appointments:status' a.pk 'CANCELLED' %}" style="display:inline">{% csrf_token %}<button class="btn btn-light">Cancel</button></form>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="7">Abhi koi appointment nahi.</td></tr>{% endfor %}
+</table></div></section>
+{% endblock %}

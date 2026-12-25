@@ -1,0 +1,199 @@
+{% load revenue %}{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-default="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DHOSPIVA | Hospital Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'core/app.css' %}?v=4">
+<link rel="stylesheet" href="{% static 'core/theme.css' %}?v=3"><script src="{% static 'core/theme.js' %}?v=3"></script>
+</head>
+<body>
+
+<div class="app-shell">
+
+<aside class="sidebar">
+    <a href="/dashboard/" class="brand">
+        <img src="{% static 'core/dhospiva-logo.png' %}" alt="DHOSPIVA" class="brand-logo">
+    </a>
+
+    <div class="nav-heading">WORKSPACE</div>
+    <a href="/dashboard/" class="nav-link active"><span>▦</span> Dashboard</a>
+    <a href="/patients/" class="nav-link"><span>♙</span> Patients</a>
+
+    <div class="nav-heading">CLINICAL MANAGEMENT</div>
+    <a href="/appointments/" class="nav-link"><span>◷</span> Appointments</a>
+    <a href="/reminders/" class="nav-link"><span>&#128172;</span> Reminders</a>
+    <a href="/appointments/" class="nav-link"><span>✚</span> OPD Management</a>
+    <a href="/ipd/" class="nav-link"><span>▣</span> IPD & Admissions</a>
+    <a href="/doctors/" class="nav-link"><span>♡</span> Doctors</a>
+    <a href="/doctors/" class="nav-link"><span>⌂</span> Departments</a>
+    <div class="nav-link disabled"><span>▤</span> Medical Records <small>SOON</small></div>
+
+    <div class="nav-heading">OPERATIONS</div>
+    <a href="/lab/" class="nav-link"><span>⚕</span> Laboratory</a>
+    <a href="/pharmacy/" class="nav-link"><span>▧</span> Pharmacy</a>
+    <a href="/billing/" class="nav-link"><span>▤</span> Billing</a>
+    <a href="/reports/" class="nav-link"><span>▥</span> Reports</a>
+
+    <div class="sidebar-bottom">
+        <div class="system-status"><span></span> System online</div>
+        <a href="/staff/" class="nav-link"><span>&#128101;</span> Staff &amp; Roles</a>
+        <a href="/admin/" class="nav-link"><span>⚙</span> Administration</a>
+        <form method="post" action="/logout/">{% csrf_token %}<button class="logout">Log out</button></form>
+        <div class="sidebar-footer">DHOSPIVA © 2026<br>Healthcare, intelligently managed.</div>
+    </div>
+</aside>
+
+<main class="main-content">
+
+<header class="topbar">
+    <div>
+        <div class="breadcrumb">Workspace / <strong>Dashboard</strong></div>
+        <div class="page-date">Hospital overview</div>
+    </div>
+    <div class="top-actions">
+        <span class="online-badge"><span></span> Live system</span>
+        <a href="/admin/" class="profile">
+            <span class="avatar">D</span>
+            <span>Administrator<small>Management</small></span>
+        </a>
+    </div>
+</header>
+
+<section class="welcome">
+    <div>
+        <div class="eyebrow">HOSPITAL OVERVIEW</div>
+        <h1>Welcome to <span>DHOSPIVA.</span></h1>
+        <p>{{ greeting }}, {{ user_name }}. Here is your hospital today &middot; {{ today_text }}</p>
+    </div>
+    <a href="/patients/register/" class="primary-btn">＋ Register Patient</a>
+</section>
+
+<section class="stats-grid">
+
+    <article class="stat-card">
+        <div class="stat-top"><span>Total Patients</span><span class="stat-icon teal">♙</span></div>
+        <div class="stat-number">{{ patient_count }}</div>
+        <div class="stat-note">Registered in database</div>
+        <div class="stat-line teal-line"></div>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-top"><span>Appointments</span><span class="stat-icon purple">◷</span></div>
+        <div class="stat-number">{{ today_count }}</div>
+        <div class="stat-note">Appointments today</div>
+        <div class="stat-line purple-line"></div>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-top"><span>Admitted Patients</span><span class="stat-icon orange">▣</span></div>
+        <div class="stat-number">{% admitted_count %}</div>
+        <div class="stat-note">Currently admitted</div>
+        <div class="stat-line orange-line"></div>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-top"><span>Hospital Revenue</span><span class="stat-icon green">Rs</span></div>
+        <div class="stat-number">{% opd_revenue %}</div>
+        <div class="stat-note">Total OPD fees received</div>
+        <div class="stat-line green-line"></div>
+    </article>
+
+</section>
+
+<section class="week-grid">
+<article class="panel"><div class="panel-heading"><div><h2>Appointments this week</h2><p>{{ week_total }} bookings in the last 7 days</p></div><span class="panel-tag">LIVE DATA</span></div>
+<div class="bars">{% for b in appt_bars %}<div class="bar-col"><span class="bar-val">{{ b.value }}</span><div class="bar-area"><div class="bar" style="height:{{ b.pct }}%;animation-delay:{{ forloop.counter }}00ms"></div></div><span class="bar-label">{{ b.label }}</span></div>{% endfor %}</div></article>
+<article class="panel"><div class="panel-heading"><div><h2>Income this week</h2><p>OPD fees received: Rs. {{ income_total }}</p></div><span class="panel-tag">LIVE DATA</span></div>
+<div class="bars gold">{% for b in income_bars %}<div class="bar-col"><span class="bar-val">{{ b.value }}</span><div class="bar-area"><div class="bar" style="height:{{ b.pct }}%;animation-delay:{{ forloop.counter }}00ms"></div></div><span class="bar-label">{{ b.label }}</span></div>{% endfor %}</div></article>
+<article class="panel"><div class="panel-heading"><div><h2>Today's queue</h2><p>{{ waiting_count }} waiting</p></div><a class="available" href="/appointments/">Open &#8599;</a></div>
+{% for a in queue %}<div class="queue-row"><span class="token">{{ a.token }}</span><div><strong>{{ a.patient.full_name }}</strong><small>{{ a.doctor }}</small></div><span class="qtime">{{ a.time|time:"h:i A" }}</span></div>
+{% empty %}<p class="muted-box">Aaj koi mareez intezar mein nahi.</p>{% endfor %}</article>
+<article class="panel"><div class="panel-heading"><div><h2>Needs attention</h2><p>Quick look at pending work</p></div></div>
+<a class="attn" href="/lab/"><span class="dot orange"></span><strong>{{ lab_pending }}</strong> lab tests pending</a>
+<a class="attn" href="/pharmacy/"><span class="dot red"></span><strong>{{ low_stock }}</strong> medicines with low stock</a>
+<a class="attn" href="/appointments/"><span class="dot teal"></span><strong>{{ waiting_count }}</strong> patients waiting today</a>
+<div class="recent"><small>NEWEST PATIENTS</small>{% for p in recent %}<a href="{% url 'patients:patient_detail' p.pk %}">{{ p.full_name }}</a>{% empty %}<span>No patients yet</span>{% endfor %}</div></article>
+</section>
+<section class="content-grid">
+
+    <article class="panel overview-panel">
+        <div class="panel-heading">
+            <div><h2>Hospital Operations</h2><p>Management modules and availability</p></div>
+            <span class="panel-tag">OVERVIEW</span>
+        </div>
+
+        <div class="operation-list">
+            <a href="/patients/" class="operation">
+                <span class="operation-icon teal">♙</span>
+                <span class="operation-info"><strong>Patient Management</strong><small>Registration and patient records</small></span>
+                <span class="available">Available ↗</span>
+            </a>
+            <a class="operation" href="{% url 'appointments:list' %}">
+                <span class="operation-icon purple">◷</span>
+                <span class="operation-info"><strong>Appointments</strong><small>Scheduling and doctor calendar</small></span>
+                <span class="available">Available &#8599;</span>
+            </a>
+            <a class="operation" href="{% url 'ipd:list' %}">
+                <span class="operation-icon orange">▣</span>
+                <span class="operation-info"><strong>IPD & Ward Management</strong><small>Admissions and bed allocation</small></span>
+                <span class="available">Available &#8599;</span>
+            </a>
+            <a class="operation" href="/lab/">
+                <span class="operation-icon green">⚕</span>
+                <span class="operation-info"><strong>Laboratory</strong><small>Tests and diagnostic reports</small></span>
+                <span class="available">Available &#8599;</span></a>
+            <a class="operation" href="/pharmacy/">
+                <span class="operation-icon pink">▤</span>
+                <span class="operation-info"><strong>Pharmacy</strong><small>Medicine stock and dispensing</small></span>
+                <span class="available">Available &#8599;</span></a>
+        </div>
+    </article>
+
+    <article class="panel quick-panel">
+        <div class="panel-heading">
+            <div><h2>Quick Actions</h2><p>Frequently used shortcuts</p></div>
+        </div>
+
+        <a href="/patients/" class="quick-action">
+            <span class="quick-symbol teal">＋</span>
+            <span><strong>Register New Patient</strong><small>Add a patient record</small></span>
+            <span>→</span>
+        </a>
+
+        <a href="/patients/" class="quick-action">
+            <span class="quick-symbol purple">⌕</span>
+            <span><strong>Find a Patient</strong><small>Open patient management</small></span>
+            <span>→</span>
+        </a>
+
+        <a href="/admin/" class="quick-action">
+            <span class="quick-symbol orange">⚙</span>
+            <span><strong>System Administration</strong><small>Manage database records</small></span>
+            <span>→</span>
+        </a>
+
+        <div class="help-card">
+            <div class="help-symbol">✦</div>
+            <strong>DHOSPIVA Healthcare</strong>
+            <p>A unified platform for modern hospital operations.</p>
+        </div>
+    </article>
+
+</section>
+
+<footer class="footer">
+    <span>© 2026 DHOSPIVA. All rights reserved.</span>
+    <span>Hospital Management System</span>
+</footer>
+
+</main>
+</div>
+
+</body>
+</html>
+
+

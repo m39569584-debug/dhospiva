@@ -1,0 +1,15 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en" data-default="dark"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in | DHOSPIVA</title><link rel="stylesheet" href="{% static 'core/site.css' %}"><link rel="stylesheet" href="{% static 'core/theme.css' %}?v=3"><script src="{% static 'core/theme.js' %}?v=3"></script>
+</head>
+<body class="login">
+<form method="post">{% csrf_token %}
+  <a class="logo" href="/"><img src="{% static 'core/dhospiva-logo.png' %}" alt=""><b>DHOSPIVA</b></a>
+  {% if form.errors %}<p class="error">Username ya password ghalat hai.</p>{% endif %}
+  <input name="username" placeholder="Username" required>
+  <input name="password" type="password" placeholder="Password" required>
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="btn">Log in</button>
+</form>
+</body></html>
